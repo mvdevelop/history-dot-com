@@ -33,8 +33,8 @@ export function useContentById(id: number): UseContentByIdResult {
         .from('content')
         .select('*')
         .eq('id', id)
-        .maybeSingle()
         .abortSignal(controller.signal)
+        .maybeSingle()
 
       if (!active) return
       clearTimeout(timer)

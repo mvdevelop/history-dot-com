@@ -1,0 +1,45 @@
+import { Link, useSearchParams } from 'react-router-dom'
+import { HeroCarousel } from '../components/HeroCarousel'
+import { ContentSection } from '../components/ContentSection'
+import { FiArrowRight, FiEdit3 } from 'react-icons/fi'
+
+/** Página inicial: carrossel, apresentação e grade de conteúdos. */
+export function Home() {
+  const [searchParams] = useSearchParams()
+  const query = searchParams.get('q') ?? ''
+
+  return (
+    <>
+      <HeroCarousel />
+
+      <section className="mx-auto max-w-7xl px-4 py-12 text-center sm:px-6">
+        <h2 className="mx-auto max-w-3xl text-3xl font-bold leading-tight text-white sm:text-4xl">
+          Bem-vindo ao <span className="text-brand">History.com</span>
+        </h2>
+        <p className="mx-auto mt-4 max-w-2xl text-zinc-400">
+          Explore civilizações antigas, grandes impérios e revoluções que
+          transformaram o mundo. Nosso acervo é atualizado continuamente para
+          quem ama aprender história.
+        </p>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            to="/quiz"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-brand-dark"
+          >
+            <FiEdit3 aria-hidden="true" />
+            Teste seus conhecimentos
+          </Link>
+          <Link
+            to="/contact"
+            className="inline-flex items-center gap-2 rounded-lg border border-zinc-700 px-6 py-3 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500 hover:text-white"
+          >
+            Fale conosco
+            <FiArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      <ContentSection query={query} />
+    </>
+  )
+}
