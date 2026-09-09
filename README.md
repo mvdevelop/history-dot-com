@@ -1,93 +1,126 @@
+# 🕒 History.com
 
-## 🕒 Vite Supabase History
-O Vite Supabase History é uma aplicação web moderna desenvolvida para o gerenciamento e persistência de históricos de dados. Utilizando a velocidade do Vite, a robustez do React e o poder do Supabase como Backend-as-a-Service, a plataforma oferece uma experiência de usuário fluida com uma interface limpa construída em Bootstrap.
+Plataforma educativa que reúne os grandes momentos da história — civilizações, impérios e revoluções — em um app moderno, rápido e interativo.
 
-## 🚀 Funcionalidades
-Persistência em Tempo Real: Sincronização imediata de dados com o PostgreSQL do Supabase.
+Projeto **TypeScript** (**React 19 + Vite 7 + Tailwind CSS v4 + Supabase**) pensado para demonstrar boas práticas de desenvolvimento front-end:
+tipagem estrita, arquitetura por camadas, testes automatizados, CI e acessibilidade.
 
-Autenticação: Sistema de login seguro (opcional, dependendo da sua implementação).
+## ✨ Funcionalidades
 
-Gestão de Histórico: Criação, leitura e exclusão de registros históricos.
+- 🔐 **Autenticação** com Supabase (e-mail/senha + Google/Facebook) e logout
+- 🏛️ **Acervo de conteúdos** carregado do Supabase (Postgres) com RLS
+- 🖼️ **Imagens públicas** via Supabase Storage (sem URLs que expiram)
+- 🔍 **Busca** com ignorância de acentos/caixa por nome e descrição
+- 📄 **Página de detalhes** por conteúdo (rotas reais com React Router)
+- 🧠 **Quiz interativo** com feedback e placar
+- ✉️ **Formulário de contato** com validação (envio simulado, sem servidor)
+- 🎨 **Design dark moderno** em Tailwind v4, responsivo e acessível (a11y)
+- ✅ **Testes** (Vitest + Testing Library) e **CI** (GitHub Actions)
 
-Interface Responsiva: Design adaptável para qualquer dispositivo utilizando componentes do Bootstrap.
+## 🛠️ Stack
 
-Performance Otimizada: Build ultra-rápido e Hot Module Replacement (HMR) via Vite.
+| Camada | Tecnologia |
+|---|---|
+| Framework | React 19 |
+| Build | Vite 7 |
+| Linguagem | TypeScript 5 (strict) |
+| Estilo | Tailwind CSS v4 |
+| Backend/BaaS | Supabase (Auth + Postgres + Storage) |
+| Rotas | React Router v7 |
+| Ícones | react-icons |
+| Testes | Vitest + Testing Library + jsdom |
+| CI | GitHub Actions |
 
-## 🛠️ Tecnologias Utilizadas
-React: Biblioteca para construção da interface de usuário.
+## 📦 Como rodar
 
-Vite: Ferramenta de build e servidor de desenvolvimento de alta performance.
+Pré-requisitos: Node.js 22+ e um projeto grátis no [Supabase](https://supabase.com).
 
-Supabase: Banco de dados PostgreSQL, autenticação e API REST automática.
-
-Bootstrap 5: Framework CSS para estilização rápida e componentes responsivos.
-
-React Icons: Para ícones intuitivos e leves.
-
-## 📦 Como rodar o projeto
-Pré-requisitos
-Node.js instalado (versão 18+)
-
-Uma conta e projeto criado no Supabase
-
-Passo a Passo
-Clone o repositório:
-
-Bash
-
+```bash
+# 1. Clone
 git clone https://github.com/mvdevelop/vite-supabase-history.git
 cd vite-supabase-history
-Instale as dependências:
 
-Bash
-
+# 2. Instale as dependências
 npm install
-Configure as Variáveis de Ambiente: Crie um arquivo .env na raiz do projeto e adicione suas credenciais do Supabase:
 
-Snippet de código
+# 3. Configure as variáveis de ambiente
+cp .env.example .env
+# Edite o .env com as credenciais do seu projeto Supabase
 
-VITE_SUPABASE_URL=sua_url_aqui
-VITE_SUPABASE_ANON_KEY=sua_chave_anon_aqui
-Inicie o servidor de desenvolvimento:
-
-Bash
-
+# 4. Rode o dev server
 npm run dev
-Acesse: http://localhost:5173
+# → http://localhost:5173
+```
 
-## 📁 Estrutura do Projeto
-Plaintext
+### Setup do banco (uma vez)
 
-vite-supabase-history/
-├── src/
-│   ├── components/   # Componentes reutilizáveis (Tabelas, Formulários)
-│   ├── config/       # Configuração do cliente Supabase
-│   ├── hooks/        # Hooks personalizados para busca de dados
-│   ├── pages/        # Telas principais (Home, History, Login)
-│   └── App.jsx       # Ponto de entrada e rotas
-├── public/           # Arquivos estáticos
-├── .env.example      # Exemplo de variáveis de ambiente
-└── index.html        # Estrutura base HTML
+1. No dashboard do Supabase, abra **SQL Editor**.
+2. Cole e execute o conteúdo de [`supabase/schema.sql`](supabase/schema.sql).
+3. Crie um bucket público `history-images` e suba as imagens usadas nos slides (`slides-images/*`).
 
-## 🗄️ Estrutura do Banco de Dados (Sugestão)
-Para que o projeto funcione corretamente, certifique-se de ter uma tabela no Supabase com os seguintes campos:
+O app funciona mesmo antes do schema ser aplicado — a grade exibe um estado de erro amigável.
 
-id: uuid (Primary Key)
+## 📜 Scripts
 
-created_at: timestamp
+| Script | Descrição |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento (HMR) |
+| `npm run build` | Typecheck (`tsc -b`) + build de produção |
+| `npm run typecheck` | Checagem de tipos (strict) |
+| `npm run lint` | ESLint (estilos + hooks + TS) |
+| `npm run test` | Rodar testes em modo watch |
+| `npm run test:run` | Rodar testes uma vez (CI) |
+| `npm run preview` | Pré-visualizar o build |
 
-title: text
+## 📁 Estrutura
 
-description: text
+```
+src/
+├── main.tsx / App.tsx / index.css   # Entrada, router + gate de auth, Tailwind
+├── components/                      # UI reutilizável (Header, Cards, Carousel…)
+├── pages/                           # Login, Home, ContentDetail, Quiz, Contact, 404
+├── hooks/                           # useContent, useContentById, useSession
+├── lib/                             # supabase (cliente), filter, validate (puros)
+├── types/                           # Content e Database (generic do Supabase)
+├── data/                            # slides e quiz (estáticos)
+└── test/                            # setup e fixtures dos testes
+```
 
-user_id: uuid (Foreign Key para auth.users)
+Detalhes de arquitetura que valem nota:
+
+- **Cliente Supabase único** em `src/lib/supabase.ts` (antes havia duas instâncias duplicadas em `App` e `Login`, o que podia dessincronizar a sessão).
+- **Hooks tipados** com timeout + `AbortController` para requisições que não travem o carregamento.
+- **Funções puras** (`filter`, `validate`) isoladas da UI e cobertas por testes unitários.
+- **Credenciais** via variáveis de ambiente (`import.meta.env`) — nada hardcoded.
+- **Integração de tipos** com o schema do Supabase via `Database` manual (upgrade path com `supabase gen types`).
+
+## 🔒 Segurança
+
+- A chave `anon` do Supabase foi movida para `.env` e não é commitada.
+- **RLS ativo** na tabela `content`: leitura pública, escrita apenas para autenticados.
+- O antigo `db.json` (com senha em texto puro) foi **removido do repositório**.
+- ⚠️ A chave antiga está exposta no histórico do git — **rotacione-a** em Settings → API.
+
+## 🧪 Testes
+
+```bash
+npm run test:run
+```
+
+Categorias cobertas:
+- hook `useContent` (loading → dados, erro, refetch)
+- busca `filterContents` (acentos, caixa, sem match)
+- componente `ContentSection` (grid + filtro de busca)
+- formulário `Contact` (validação + envio simulado)
+
+## 🚀 CI/CD
+
+`.github/workflows/ci.yml` roda em todo push/PR: **lint → typecheck → testes → build** (Node 22), com as credenciais injetadas via secrets do GitHub.
 
 ## 👨‍💻 Autor
-Desenvolvido por mvdevelop.
 
-GitHub: @mvdevelop
-
-LinkedIn: Seu Nome Aqui
+Desenvolvido por **mvdevelop** — [GitHub](https://github.com/mvdevelop) · [LinkedIn](https://www.linkedin.com/in/mvdevelop)
 
 ## 📄 Licença
-Este projeto está sob a licença MIT. Consulte o arquivo LICENSE para mais detalhes.
+
+MIT — veja o arquivo `LICENSE`.
