@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { FaGoogle, FaFacebook } from 'react-icons/fa'
-import type { Provider } from '@supabase/supabase-js'
-import { supabase } from '../lib/supabase'
+import { mockAuth } from '../lib/mockApi'
 
 type Mode = 'signin' | 'signup'
 
@@ -12,7 +11,7 @@ export function Login() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const [oauthLoading, setOauthLoading] = useState<Provider | null>(null)
+  const [oauthLoading, setOauthLoading] = useState<'google' | 'facebook' | null>(null)
 
   function resetState() {
     setError(null)
@@ -31,13 +30,13 @@ export function Login() {
 
     setLoading(true)
 
-    const { error: err } =
+    const success =
       mode === 'signin'
-        ? await supabase.auth.signInWithPassword({ email, password })
-        : await supabase.auth.signUp({ email, password })
+        ? mockAuth.signIn(email, password)
+        : mockAuth.signUp(email, password)
 
-    if (err) {
-      setError(mode === 'signup' ? err.message : 'E-mail ou senha inválidos.')
+    if (!success) {
+      setError(mode === 'signup' ? 'Não foi possível criar a conta.' : 'E-mail ou senha inválidos.')
       setLoading(false)
       return
     }
@@ -53,11 +52,10 @@ export function Login() {
     // Login bem-sucedido: o gate de auth (useSession) redireciona para / via onAuthStateChange.
   }
 
-  async function handleOAuth(provider: Provider) {
+  async function handleOAuth(provider: 'google' | 'facebook') {
     setOauthLoading(provider)
     setError(null)
-    const { error: err } = await supabase.auth.signInWithOAuth({ provider })
-    if (err) setError(err.message)
+    mockAuth.signIn(`${provider}@history.local`, 'mock-oauth')
     setOauthLoading(null)
   }
 

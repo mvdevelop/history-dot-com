@@ -33,7 +33,9 @@ tipagem estrita, arquitetura por camadas, testes automatizados, CI e acessibilid
 
 ## 📦 Como rodar
 
-Pré-requisitos: Node.js 22+ e um projeto grátis no [Supabase](https://supabase.com).
+Pré-requisito: Node.js 22+.
+
+O projeto está temporariamente configurado para usar um backend local mock com `json-server`. A integração com Supabase foi mantida no código para uma etapa futura, mas não é necessária para executar a aplicação agora.
 
 ```bash
 # 1. Clone
@@ -43,13 +45,16 @@ cd vite-supabase-history
 # 2. Instale as dependências
 npm install
 
-# 3. Configure as variáveis de ambiente
-cp .env.example .env
-# Edite o .env com as credenciais do seu projeto Supabase
+# 3. Rode a API mock em um terminal
+npm run dev:api
+# → http://localhost:3001
 
-# 4. Rode o dev server
+# 4. Em outro terminal, rode o frontend
 npm run dev
 # → http://localhost:5173
+
+# Ou rode os dois processos juntos
+npm run dev:all
 ```
 
 ### Setup do banco (uma vez)

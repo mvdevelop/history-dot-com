@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { supabase } from '../lib/supabase'
+import { mockApi } from '../lib/mockApi'
 import type { Content } from '../types/content'
 
 const TIMEOUT_MS = 10_000
@@ -30,25 +30,17 @@ export function useContent(): UseContentResult {
       setLoading(true)
       setError(null)
 
-      const { data, error: err } = await supabase
-        .from('content')
-        .select('*')
-        .order('id', { ascending: true })
-        .abortSignal(controller.signal)
-
-      if (!active) return
-      clearTimeout(timer)
-
-      if (err) {
-        setError(
-          err.name === 'AbortError'
-            ? 'A requisição demorou demais. Tente novamente.'
-            : err.message,
-        )
-      } else {
-        setContents((data ?? []) as Content[])
+      try {
+        const data = await mockApi.listContent()
+        if (!active) return
+        setContents(data)
+      } catch (err) {
+        if (!active) return
+        setError(err instanceof Error ? err.message : 'Não foi possível carregar o conteúdo.')
+      } finally {
+        clearTimeout(timer)
+        if (active) setLoading(false)
       }
-      setLoading(false)
     }
 
     void load()
