@@ -51,12 +51,9 @@ export function Header() {
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        <div className="hidden items-center gap-1 xl:flex">
           <NavLink to="/" end className={navLinkClass}>
             Início
-          </NavLink>
-          <NavLink to="/" className={navLinkClass} end>
-            Conteúdo
           </NavLink>
           <NavLink to="/quiz" className={navLinkClass}>
             Quiz

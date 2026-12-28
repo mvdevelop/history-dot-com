@@ -18,9 +18,7 @@ export function Home() {
           Bem-vindo ao <span className="text-brand">History.com</span>
         </h2>
         <p className="mx-auto mt-4 max-w-2xl text-zinc-400">
-          Explore civilizações antigas, grandes impérios e revoluções que
-          transformaram o mundo. Nosso acervo é atualizado continuamente para
-          quem ama aprender história.
+          Explore civilizações, impérios, movimentos e pessoas que transformaram o mundo. Leia com contexto, consulte referências e ajude a corrigir o que precisa ser melhor explicado.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
@@ -46,6 +44,13 @@ export function Home() {
         </div>
       </section>
 
+      <section className="border-y border-amber-100/10 bg-[#11110f]" aria-label="Como funciona">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:grid-cols-3 sm:px-6">
+          <div><p className="text-xs font-semibold uppercase tracking-wider text-brand">01 · Descubra</p><p className="mt-2 text-sm leading-6 text-zinc-400">Encontre eventos e ideias organizados para uma leitura clara.</p></div>
+          <div><p className="text-xs font-semibold uppercase tracking-wider text-brand">02 · Verifique</p><p className="mt-2 text-sm leading-6 text-zinc-400">Consulte referências e entenda como cada conteúdo foi construído.</p></div>
+          <div><p className="text-xs font-semibold uppercase tracking-wider text-brand">03 · Contribua</p><p className="mt-2 text-sm leading-6 text-zinc-400">Sugira melhorias com fontes para fortalecer o acervo.</p></div>
+        </div>
+      </section>
       <ContentSection query={query} />
     </>
   )

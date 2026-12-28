@@ -13,6 +13,19 @@ export const mockApi = {
   listContent: () => request<Content[]>('/content?_sort=id'),
   getContent: (id: number) => request<Content[]>(`/content?id=${id}`),
   listArticles: () => request<Article[]>('/articles?status=published'),
+  getArticleById: (id: number) => request<Article[]>(`/articles?id=${id}`),
+  updateArticle: (id: number, update: Partial<Article>) =>
+    request<Article>(`/articles/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(update),
+    }),
+  createVersion: (version: Omit<ArticleVersion, 'id'>) =>
+    request<ArticleVersion>('/article_versions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(version),
+    }),
   getArticle: (slug: string) => request<Article[]>(`/articles?slug=${encodeURIComponent(slug)}`),
   listSources: (articleId: number) => request<Source[]>(`/sources?article_id=${articleId}`),
   listVersions: (articleId: number) => request<ArticleVersion[]>(`/article_versions?article_id=${articleId}&_sort=-version_number`),

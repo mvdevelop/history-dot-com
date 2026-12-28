@@ -10,6 +10,7 @@ export function ReviewQueue() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [busyId, setBusyId] = useState<number | null>(null)
+  const [filter, setFilter] = useState<'all' | 'pending_review' | 'needs_revision' | 'approved' | 'rejected'>('pending_review')
 
   async function load() {
     setLoading(true)
@@ -24,6 +25,25 @@ export function ReviewQueue() {
     if (!proposal.id) return
     setBusyId(proposal.id)
     try {
+      if (proposal.status !== 'pending_review') throw new Error('Esta proposta já recebeu uma decisão.')
+      if (status === 'approved') {
+        const articles = await mockApi.getArticleById(proposal.article_id)
+        const article = articles[0]
+        if (!article) throw new Error('Artigo relacionado não encontrado.')
+        const versions = await mockApi.listVersions(article.id)
+        const nextVersion = (versions[0]?.version_number ?? 0) + 1
+        const now = new Date().toISOString()
+        await mockApi.createVersion({
+          article_id: article.id,
+          version_number: nextVersion,
+          body: proposal.proposed_content,
+          change_summary: proposal.summary,
+          author_name: proposal.contributor_name,
+          created_at: now,
+          status: 'published',
+        })
+        await mockApi.updateArticle(article.id, { body: proposal.proposed_content, updated_at: now })
+      }
       await mockApi.updateProposal(proposal.id, { status, review_note: note.trim() })
       setProposals((items) => items.map((item) => item.id === proposal.id ? { ...item, status, review_note: note.trim() } : item))
     } catch { setError('Não foi possível registrar a decisão.') }
@@ -32,6 +52,7 @@ export function ReviewQueue() {
 
   const pending = proposals.filter((proposal) => proposal.status === 'pending_review')
   const resolved = proposals.filter((proposal) => proposal.status !== 'pending_review')
+  const visibleProposals = filter === 'all' ? proposals : proposals.filter((proposal) => proposal.status === filter)
 
   if (loading) return <Loading label="Carregando fila de revisão…" />
 
@@ -43,13 +64,20 @@ export function ReviewQueue() {
         <div className="rounded-2xl border border-amber-100/10 bg-[#191816] px-5 py-4 text-center"><strong className="block text-2xl text-brand">{pending.length}</strong><span className="text-xs uppercase tracking-wider text-zinc-500">pendentes</span></div>
       </header>
       {error && <div role="alert" className="mt-8 rounded-2xl border border-red-400/20 bg-red-400/10 p-4 text-red-200">{error}</div>}
-      <div className="mt-10 space-y-5">
-        {pending.length === 0 && <div className="rounded-2xl border border-dashed border-amber-100/15 p-12 text-center text-zinc-500">Nenhuma proposta aguardando revisão.</div>}
-        {pending.map((proposal) => <ProposalCard key={proposal.id} proposal={proposal} busy={busyId === proposal.id} onDecide={decide} />)}
+      <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Filtrar propostas">{([['pending_review', 'Pendentes'], ['needs_revision', 'Ajustes'], ['approved', 'Aprovadas'], ['rejected', 'Rejeitadas'], ['all', 'Todas']] as const).map(([value, label]) => <button key={value} type="button" role="tab" aria-selected={filter === value} onClick={() => setFilter(value)} className={`rounded-full px-4 py-2 text-sm font-medium transition ${filter === value ? 'bg-brand text-zinc-950' : 'border border-amber-100/10 text-zinc-400 hover:border-brand/50 hover:text-white'}`}>{label}</button>)}</div>
+      <div className="mt-5 space-y-5">
+        {visibleProposals.length === 0 && <div className="rounded-2xl border border-dashed border-amber-100/15 p-12 text-center text-zinc-500">Nenhuma proposta neste filtro.</div>}
+        {visibleProposals.map((proposal) => proposal.status === 'pending_review' ? <ProposalCard key={proposal.id} proposal={proposal} busy={busyId === proposal.id} onDecide={decide} /> : <DecisionCard key={proposal.id} proposal={proposal} />)}
       </div>
       {resolved.length > 0 && <section className="mt-14"><h2 className="text-xl font-semibold text-[#f4f1ea]">Decisões recentes</h2><div className="mt-4 space-y-3">{resolved.map((proposal) => <div key={proposal.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-100/10 bg-[#151513] px-4 py-3 text-sm"><span className="text-zinc-300">{proposal.summary}</span><span className={proposal.status === 'approved' ? 'text-emerald-300' : 'text-red-300'}>{proposal.status === 'approved' ? 'Aprovada' : proposal.status === 'needs_revision' ? 'Ajustes solicitados' : 'Rejeitada'}</span></div>)}</div></section>}
     </section>
   )
+}
+
+function DecisionCard({ proposal }: { proposal: EditProposal }) {
+  const label = proposal.status === 'approved' ? 'Aprovada' : proposal.status === 'needs_revision' ? 'Ajustes solicitados' : 'Rejeitada'
+  const tone = proposal.status === 'approved' ? 'text-emerald-300' : proposal.status === 'needs_revision' ? 'text-amber-300' : 'text-red-300'
+  return <article className="rounded-2xl border border-amber-100/10 bg-[#151513] p-5"><div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="font-semibold text-zinc-200">{proposal.summary}</h2><p className="mt-1 text-sm text-zinc-500">Enviada por {proposal.contributor_name}</p></div><span className={`text-sm font-semibold ${tone}`}>{label}</span></div>{proposal.review_note && <p className="mt-4 border-l-2 border-amber-300/50 pl-3 text-sm leading-6 text-zinc-400">{proposal.review_note}</p>}</article>
 }
 
 function ProposalCard({ proposal, busy, onDecide }: { proposal: EditProposal; busy: boolean; onDecide: (proposal: EditProposal, status: 'approved' | 'rejected' | 'needs_revision', note: string) => void }) {
