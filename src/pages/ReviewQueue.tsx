@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { FiCheck, FiClock, FiExternalLink, FiX } from 'react-icons/fi'
-import { mockApi } from '../lib/mockApi'
+import { api } from '../lib/api'
 import type { EditProposal } from '../types/editorial'
 import { Loading } from '../components/Loading'
 
@@ -14,7 +14,7 @@ export function ReviewQueue() {
 
   async function load() {
     setLoading(true)
-    try { setProposals(await mockApi.listProposals()) }
+    try { setProposals(await api.listProposals()) }
     catch (err) { setError(err instanceof Error ? err.message : 'Não foi possível carregar a fila.') }
     finally { setLoading(false) }
   }
@@ -29,13 +29,13 @@ export function ReviewQueue() {
     try {
       if (proposal.status !== 'pending_review') throw new Error('Esta proposta já recebeu uma decisão.')
       if (status === 'approved') {
-        const articles = await mockApi.getArticleById(proposal.article_id)
+        const articles = await api.getArticleById(proposal.article_id)
         const article = articles[0]
         if (!article) throw new Error('Artigo relacionado não encontrado.')
-        const versions = await mockApi.listVersions(article.id)
+        const versions = await api.listVersions(article.id)
         const nextVersion = (versions[0]?.version_number ?? 0) + 1
         const now = new Date().toISOString()
-        await mockApi.createVersion({
+        await api.createVersion({
           article_id: article.id,
           version_number: nextVersion,
           body: proposal.proposed_content,
@@ -44,11 +44,11 @@ export function ReviewQueue() {
           created_at: now,
           status: 'published',
         })
-        await mockApi.updateArticle(article.id, { body: proposal.proposed_content, updated_at: now })
+        await api.updateArticle(article.id, { body: proposal.proposed_content, updated_at: now })
       }
       const reviewedAt = new Date().toISOString()
       const reviewData = { status, review_note: note.trim(), reviewer_name: 'Revisor local', reviewed_at: reviewedAt }
-      await mockApi.updateProposal(proposal.id, reviewData)
+      await api.updateProposal(proposal.id, reviewData)
       setProposals((items) => items.map((item) => item.id === proposal.id ? { ...item, ...reviewData } : item))
     } catch { setError('Não foi possível registrar a decisão.') }
     finally { setBusyId(null) }
@@ -102,7 +102,7 @@ function ProposalCard({ proposal, busy, onDecide }: { proposal: EditProposal; bu
 
   useEffect(() => {
     let active = true
-    void mockApi.getArticleById(proposal.article_id).then((articles) => {
+    void api.getArticleById(proposal.article_id).then((articles) => {
       if (active) setCurrentBody(articles[0]?.body ?? 'Artigo não encontrado.')
     }).catch(() => { if (active) setCurrentBody('Não foi possível carregar a versão atual.') })
     return () => { active = false }

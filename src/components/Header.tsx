@@ -67,6 +67,9 @@ export function Header() {
           <NavLink to="/dashboard" className={navLinkClass}>
             Painel
           </NavLink>
+          <NavLink to="/moderation" className={navLinkClass}>
+            Moderação
+          </NavLink>
         </div>
 
         <div className="flex items-center gap-2">
@@ -142,6 +145,9 @@ export function Header() {
             </NavLink>
             <NavLink to="/dashboard" className={navLinkClass} onClick={() => setOpen(false)}>
               Painel
+            </NavLink>
+            <NavLink to="/moderation" className={navLinkClass} onClick={() => setOpen(false)}>
+              Moderação
             </NavLink>
 
             <form onSubmit={handleSearch} className="mt-3 flex" role="search">

@@ -1,5 +1,5 @@
 import type { Content } from '../types/content'
-import type { Article, ArticleVersion, EditProposal, Source } from '../types/editorial'
+import type { Article, ArticleVersion, ContentReport, EditProposal, Source } from '../types/editorial'
 
 const API_URL = import.meta.env.VITE_API_URL?.trim() || 'http://localhost:3001'
 
@@ -36,6 +36,9 @@ export const mockApi = {
       body: JSON.stringify(proposal),
     }),
   listProposals: () => request<EditProposal[]>('/edit_proposals?_sort=-created_at'),
+  listReports: () => request<ContentReport[]>('/content_reports?_sort=-created_at'),
+  createReport: (report: Omit<ContentReport, 'id'>) => request<ContentReport>('/content_reports', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(report) }),
+  updateReport: (id: number, update: Partial<ContentReport>) => request<ContentReport>(`/content_reports/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(update) }),
   updateProposal: (id: number, update: Partial<EditProposal>) =>
     request<EditProposal>(`/edit_proposals/${id}`, {
       method: 'PATCH',

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { FiBookOpen, FiCheckCircle, FiClock } from 'react-icons/fi'
-import { mockApi } from '../lib/mockApi'
+import { api } from '../lib/api'
 import type { Article, ArticleVersion, Source } from '../types/editorial'
 import { Loading } from '../components/Loading'
 
@@ -18,13 +18,13 @@ export function ArticlePage() {
     let active = true
     async function load() {
       try {
-        const articles = await mockApi.getArticle(slug)
+        const articles = await api.getArticle(slug)
         if (!active) return
         const current = articles[0] ?? null
         setArticle(current)
         if (current) {
-          setSources(await mockApi.listSources(current.id))
-          setVersions(await mockApi.listVersions(current.id))
+          setSources(await api.listSources(current.id))
+          setVersions(await api.listVersions(current.id))
         }
       } catch (err) {
         if (active) setError(err instanceof Error ? err.message : 'Não foi possível carregar o artigo.')

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FiActivity, FiAlertCircle, FiCheckCircle, FiClock, FiUsers } from 'react-icons/fi'
-import { mockApi } from '../lib/mockApi'
+import { api } from '../lib/api'
 import type { Article, EditProposal } from '../types/editorial'
 import { Loading } from '../components/Loading'
 import { useRole } from '../hooks/useRole'
@@ -13,7 +13,7 @@ export function EditorialDashboard() {
   const [proposals, setProposals] = useState<EditProposal[]>([])
   const [loading, setLoading] = useState(true)
   useEffect(() => {
-    Promise.all([mockApi.listArticles(), mockApi.listProposals()]).then(([nextArticles, nextProposals]) => { setArticles(nextArticles); setProposals(nextProposals) }).finally(() => setLoading(false))
+    Promise.all([api.listArticles(), api.listProposals()]).then(([nextArticles, nextProposals]) => { setArticles(nextArticles); setProposals(nextProposals) }).finally(() => setLoading(false))
   }, [])
   if (loading) return <Loading label="Carregando painel editorial…" />
   const pending = proposals.filter((item) => item.status === 'pending_review').length

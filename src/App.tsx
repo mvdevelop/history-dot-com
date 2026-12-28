@@ -10,6 +10,7 @@ import { Contribute } from './pages/Contribute'
 import { ArticlePage } from './pages/ArticlePage'
 import { ReviewQueue } from './pages/ReviewQueue'
 import { EditorialDashboard } from './pages/EditorialDashboard'
+import { Moderation } from './pages/Moderation'
 
 /** Rotas públicas durante a fase de desenvolvimento sem login obrigatório. */
 function AppShell() {
@@ -25,6 +26,7 @@ function AppShell() {
         <Route path="/contribute" element={<Contribute />} />
         <Route path="/review" element={<ReviewQueue />} />
         <Route path="/dashboard" element={<EditorialDashboard />} />
+        <Route path="/moderation" element={<Moderation />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

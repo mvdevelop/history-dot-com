@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { FiCheckCircle, FiSend } from 'react-icons/fi'
-import { mockApi } from '../lib/mockApi'
+import { api } from '../lib/api'
 
 export function Contribute() {
   const [params] = useSearchParams()
@@ -18,7 +18,7 @@ export function Contribute() {
     if (!form.name.trim() || !form.summary.trim() || !form.content.trim() || !form.source.trim()) return
     setStatus('sending')
     try {
-      await mockApi.createProposal({
+      await api.createProposal({
         article_id: articleId,
         contributor_name: form.name.trim(),
         contributor_email: form.email.trim(),
