@@ -80,8 +80,8 @@ export function ContentDetail() {
               Testar em um quiz
             </Link>
             <Link
-              to="/contact"
-              className="rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-zinc-500"
+              to={`/contribute?article=${content.id}`}
+              className="rounded-lg border border-zinc-700 px-5 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-brand hover:text-brand"
             >
               Sugerir correção
             </Link>

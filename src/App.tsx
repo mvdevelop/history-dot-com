@@ -6,6 +6,9 @@ import { ContentDetail } from './pages/ContentDetail'
 import { Quiz } from './pages/Quiz'
 import { Contact } from './pages/Contact'
 import { NotFound } from './pages/NotFound'
+import { Contribute } from './pages/Contribute'
+import { ArticlePage } from './pages/ArticlePage'
+import { ReviewQueue } from './pages/ReviewQueue'
 
 /** Rotas públicas durante a fase de desenvolvimento sem login obrigatório. */
 function AppShell() {
@@ -15,8 +18,11 @@ function AppShell() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/content/:id" element={<ContentDetail />} />
+        <Route path="/article/:slug" element={<ArticlePage />} />
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/contribute" element={<Contribute />} />
+        <Route path="/review" element={<ReviewQueue />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

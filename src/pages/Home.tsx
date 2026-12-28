@@ -24,6 +24,12 @@ export function Home() {
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
+            to="/article/revolucao-francesa"
+            className="inline-flex items-center gap-2 rounded-lg border border-brand/40 px-6 py-3 text-sm font-semibold text-brand transition hover:bg-brand/10"
+          >
+            Ler artigo em destaque
+          </Link>
+          <Link
             to="/quiz"
             className="inline-flex items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-brand-dark"
           >

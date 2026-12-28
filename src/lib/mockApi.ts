@@ -1,4 +1,5 @@
 import type { Content } from '../types/content'
+import type { Article, ArticleVersion, EditProposal, Source } from '../types/editorial'
 
 const API_URL = import.meta.env.VITE_API_URL?.trim() || 'http://localhost:3001'
 
@@ -11,6 +12,23 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const mockApi = {
   listContent: () => request<Content[]>('/content?_sort=id'),
   getContent: (id: number) => request<Content[]>(`/content?id=${id}`),
+  listArticles: () => request<Article[]>('/articles?status=published'),
+  getArticle: (slug: string) => request<Article[]>(`/articles?slug=${encodeURIComponent(slug)}`),
+  listSources: (articleId: number) => request<Source[]>(`/sources?article_id=${articleId}`),
+  listVersions: (articleId: number) => request<ArticleVersion[]>(`/article_versions?article_id=${articleId}&_sort=-version_number`),
+  createProposal: (proposal: Omit<EditProposal, 'id'>) =>
+    request<EditProposal>('/edit_proposals', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(proposal),
+    }),
+  listProposals: () => request<EditProposal[]>('/edit_proposals?_sort=-created_at'),
+  updateProposal: (id: number, update: Partial<EditProposal>) =>
+    request<EditProposal>(`/edit_proposals/${id}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(update),
+    }),
 }
 
 export const mockAuth = {
