@@ -9,6 +9,7 @@ import { NotFound } from './pages/NotFound'
 import { Contribute } from './pages/Contribute'
 import { ArticlePage } from './pages/ArticlePage'
 import { ReviewQueue } from './pages/ReviewQueue'
+import { EditorialDashboard } from './pages/EditorialDashboard'
 
 /** Rotas públicas durante a fase de desenvolvimento sem login obrigatório. */
 function AppShell() {
@@ -23,6 +24,7 @@ function AppShell() {
         <Route path="/contact" element={<Contact />} />
         <Route path="/contribute" element={<Contribute />} />
         <Route path="/review" element={<ReviewQueue />} />
+        <Route path="/dashboard" element={<EditorialDashboard />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

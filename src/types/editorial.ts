@@ -34,6 +34,21 @@ export interface Source {
   article_id?: number
 }
 
+export type ReportStatus = 'open' | 'resolved' | 'dismissed'
+export type ReportCategory = 'accuracy' | 'source' | 'spam' | 'abuse' | 'copyright'
+
+export interface ContentReport {
+  id?: number
+  article_id: number
+  reporter_name: string
+  category: ReportCategory
+  description: string
+  status: ReportStatus
+  moderator_note?: string
+  created_at: string
+  resolved_at?: string
+}
+
 export interface EditProposal {
   id?: number
   article_id: number
@@ -44,5 +59,7 @@ export interface EditProposal {
   source_url: string
   status: ProposalStatus
   review_note?: string
+  reviewer_name?: string
+  reviewed_at?: string
   created_at: string
 }

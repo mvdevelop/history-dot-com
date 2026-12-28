@@ -12,7 +12,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export const mockApi = {
   listContent: () => request<Content[]>('/content?_sort=id'),
   getContent: (id: number) => request<Content[]>(`/content?id=${id}`),
-  listArticles: () => request<Article[]>('/articles?status=published'),
+  listArticles: () => request<Article[]>('/articles'),
   getArticleById: (id: number) => request<Article[]>(`/articles?id=${id}`),
   updateArticle: (id: number, update: Partial<Article>) =>
     request<Article>(`/articles/${id}`, {
