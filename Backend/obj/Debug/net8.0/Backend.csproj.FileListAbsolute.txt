@@ -27,3 +27,8 @@ C:\Users\marco\Programming\free-projects\vite-supabase-history\Backend\obj\Debug
 C:\Users\marco\Programming\free-projects\vite-supabase-history\Backend\obj\Debug\net8.0\Backend.pdb
 C:\Users\marco\Programming\free-projects\vite-supabase-history\Backend\obj\Debug\net8.0\Backend.genruntimeconfig.cache
 C:\Users\marco\Programming\free-projects\vite-supabase-history\Backend\obj\Debug\net8.0\ref\Backend.dll
+C:\Users\marco\Programming\free-projects\vite-supabase-history\Backend\bin\Debug\net8.0\Data\articles.json
+C:\Users\marco\Programming\free-projects\vite-supabase-history\Backend\bin\Debug\net8.0\Data\proposals.json
+C:\Users\marco\Programming\free-projects\vite-supabase-history\Backend\bin\Debug\net8.0\Data\versions.json
+C:\Users\marco\Programming\free-projects\vite-supabase-history\Backend\bin\Debug\net8.0\Data\reports.json
+C:\Users\marco\Programming\free-projects\vite-supabase-history\Backend\bin\Debug\net8.0\Data\sources.json

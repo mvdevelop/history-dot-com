@@ -1,7 +1,12 @@
+using Backend.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+builder.Services.AddSingleton<ArticleStore>();
+builder.Services.AddSingleton<ProposalStore>();
+builder.Services.AddSingleton<VersionStore>();
+builder.Services.AddSingleton<SourceStore>();
+builder.Services.AddSingleton<ReportStore>();
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

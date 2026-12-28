@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "articleId": 1,
+    "contributorName": "Teste integra\u00E7\u00E3o",
+    "contributorEmail": "",
+    "summary": "Atualiza\u00E7\u00E3o validada",
+    "proposedContent": "A Revolu\u00E7\u00E3o Francesa foi um per\u00EDodo de profundas transforma\u00E7\u00F5es pol\u00EDticas e sociais na Fran\u00E7a. A proposta foi validada pelo backend pr\u00F3prio.",
+    "sourceUrl": "https://global.oup.com/academic/product/the-oxford-history-of-the-french-revolution-9780199252985",
+    "status": "approved",
+    "reviewNote": "Fonte conferida durante o teste de integra\u00E7\u00E3o.",
+    "reviewerName": "Revisor de integra\u00E7\u00E3o",
+    "reviewedAt": "2026-12-28T23:45:58.7567994+00:00",
+    "createdAt": "2026-12-28T23:45:58.6992815+00:00"
+  }
+]

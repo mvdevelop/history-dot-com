@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { FiCheck, FiClock, FiExternalLink, FiX } from 'react-icons/fi'
-import { api } from '../lib/api'
+import { api, dataSource } from '../lib/api'
 import type { EditProposal } from '../types/editorial'
 import { Loading } from '../components/Loading'
 
@@ -28,7 +28,7 @@ export function ReviewQueue() {
     setBusyId(proposal.id)
     try {
       if (proposal.status !== 'pending_review') throw new Error('Esta proposta já recebeu uma decisão.')
-      if (status === 'approved') {
+      if (status === 'approved' && dataSource !== 'backend') {
         const articles = await api.getArticleById(proposal.article_id)
         const article = articles[0]
         if (!article) throw new Error('Artigo relacionado não encontrado.')

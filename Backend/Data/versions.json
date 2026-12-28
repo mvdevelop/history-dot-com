@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "articleId": 1,
+    "versionNumber": 1,
+    "body": "A Revolu\u00E7\u00E3o Francesa foi um per\u00EDodo de profundas transforma\u00E7\u00F5es pol\u00EDticas e sociais na Fran\u00E7a. O movimento levou ao fim da monarquia absolutista e influenciou debates sobre cidadania, direitos e soberania popular.",
+    "changeSummary": "Publica\u00E7\u00E3o inicial do artigo",
+    "authorName": "Equipe editorial",
+    "createdAt": "2025-01-10T00:00:00+00:00",
+    "status": "published"
+  },
+  {
+    "id": 2,
+    "articleId": 1,
+    "versionNumber": 2,
+    "body": "A Revolu\u00E7\u00E3o Francesa foi um per\u00EDodo de profundas transforma\u00E7\u00F5es pol\u00EDticas e sociais na Fran\u00E7a. A proposta foi validada pelo backend pr\u00F3prio.",
+    "changeSummary": "Atualiza\u00E7\u00E3o validada",
+    "authorName": "Teste integra\u00E7\u00E3o",
+    "createdAt": "2026-12-28T23:45:58.7490072+00:00",
+    "status": "published"
+  }
+]
