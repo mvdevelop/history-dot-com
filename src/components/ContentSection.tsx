@@ -33,7 +33,7 @@ export function ContentSection({ query = '' }: ContentSectionProps) {
   const hasQuery = query.trim().length > 0
 
   return (
-    <section id="conteudo" className="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-label="Conteúdo histórico">
+    <section id="conteudo" className="mx-auto max-w-7xl px-4 py-20 sm:px-6" aria-label="Conteúdo histórico">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold text-white sm:text-3xl">

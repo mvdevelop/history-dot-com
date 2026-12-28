@@ -30,9 +30,9 @@ export function Header() {
     }`
 
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-900/80 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-amber-100/10 bg-[#11110f]/85 backdrop-blur-xl">
       <nav
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6"
+        className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6"
         aria-label="Navegação principal"
       >
         <Link

@@ -19,7 +19,7 @@ export function HeroCarousel() {
     <section
       aria-roledescription="carrossel"
       aria-label="Destaques de história"
-      className="relative overflow-hidden bg-zinc-900"
+      className="relative overflow-hidden border-b border-amber-100/10 bg-[#11110f]"
     >
       <div className="relative aspect-[21/9] max-h-[520px] w-full">
         {slides.map((slide, index) => (
@@ -35,10 +35,10 @@ export function HeroCarousel() {
           />
         ))}
         {/* Overlay para legibilidade */}
-        <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0c] via-[#0d0d0c]/55 to-transparent" />
       </div>
 
-      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
+      <div className="absolute inset-x-0 bottom-0 p-6 pb-10 sm:p-12 sm:pb-14">
         <div className="mx-auto max-w-7xl">
           <h2 className="max-w-2xl text-3xl font-bold text-white sm:text-4xl">
             {current.title}

@@ -10,10 +10,10 @@ export function ContentCard({ content }: ContentCardProps) {
   return (
     <Link
       to={`/content/${content.id}`}
-      className="group flex flex-col overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900 transition hover:border-brand hover:shadow-lg hover:shadow-brand/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+      className="group flex flex-col overflow-hidden rounded-2xl border border-amber-100/10 bg-[#191816] transition duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-2xl hover:shadow-black/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
       aria-label={`Ver detalhes de ${content.nome}`}
     >
-      <div className="relative aspect-video overflow-hidden">
+      <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={content.imagem}
           alt={content.nome}
@@ -22,7 +22,7 @@ export function ContentCard({ content }: ContentCardProps) {
         />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <span className="w-fit rounded-full border border-zinc-700 bg-zinc-800 px-2.5 py-0.5 text-xs font-medium text-zinc-300">
+        <span className="w-fit rounded-full border border-brand/25 bg-brand/10 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-brand">
           {content.periodo}
         </span>
         <h3 className="text-lg font-semibold leading-snug text-white group-hover:text-brand">
