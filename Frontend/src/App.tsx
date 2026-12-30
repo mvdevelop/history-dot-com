@@ -11,6 +11,7 @@ import { ArticlePage } from './pages/ArticlePage'
 import { ReviewQueue } from './pages/ReviewQueue'
 import { EditorialDashboard } from './pages/EditorialDashboard'
 import { Moderation } from './pages/Moderation'
+import { ProtectedRoute } from './components/ProtectedRoute'
 
 /** Rotas públicas durante a fase de desenvolvimento sem login obrigatório. */
 function AppShell() {
@@ -24,9 +25,13 @@ function AppShell() {
         <Route path="/quiz" element={<Quiz />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/contribute" element={<Contribute />} />
-        <Route path="/review" element={<ReviewQueue />} />
-        <Route path="/dashboard" element={<EditorialDashboard />} />
-        <Route path="/moderation" element={<Moderation />} />
+        <Route element={<ProtectedRoute required="review" />}>
+          <Route path="/review" element={<ReviewQueue />} />
+        </Route>
+        <Route element={<ProtectedRoute required="manage" />}>
+          <Route path="/dashboard" element={<EditorialDashboard />} />
+          <Route path="/moderation" element={<Moderation />} />
+        </Route>
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
