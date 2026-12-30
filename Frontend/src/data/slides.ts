@@ -18,7 +18,7 @@ export const slides: Slide[] = [
   },
   {
     id: 3,
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Battle_of_Gettysburg%2C_by_Kurz_and_Allison.jpg/1600px-Battle_of_Gettysburg%2C_by_Kurz_and_Allison.jpg',
+    image: '/img-content/coliseu.webp',
     title: 'Uma história feita de perspectivas',
     caption: 'Leia, compare fontes e contribua para um acervo histórico mais aberto e verificável.',
     alt: 'Pintura histórica da Batalha de Gettysburg',

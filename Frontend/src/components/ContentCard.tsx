@@ -8,7 +8,15 @@ interface ContentCardProps {
 
 /** Card clicável de um conteúdo histórico, ligando à página de detalhes. */
 export function ContentCard({ content }: ContentCardProps) {
-  const imageMetadata = content.nome === 'Império Romano' ? conteudos.find((item) => item.slug === 'roma-coliseu') : undefined
+  const imageSlugByTitle: Record<string, string> = {
+    'Coliseu de Roma': 'roma-coliseu',
+    'Pirâmides de Gizé': 'egito-gize',
+    'Partenon de Atenas': 'grecia-partenon',
+    'Babilônia e o Portão de Ishtar': 'mesopotamia-babilonia',
+    'Chichén Itzá': 'maias-chichen-itza',
+    'Império Romano': 'roma-coliseu',
+  }
+  const imageMetadata = conteudos.find((item) => item.slug === imageSlugByTitle[content.nome])
   const image = imageMetadata?.imagem ?? content.imagem
   const imageAlt = imageMetadata?.alt ?? content.nome
 

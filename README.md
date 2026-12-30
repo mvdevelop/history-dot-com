@@ -2,7 +2,7 @@
 
 Plataforma educativa que reúne os grandes momentos da história — civilizações, impérios e revoluções — em um app moderno, rápido e interativo.
 
-Projeto **TypeScript** (**React 19 + Vite 7 + Tailwind CSS v4 + Supabase**) pensado para demonstrar boas práticas de desenvolvimento front-end:
+Projeto **TypeScript** (**React 19 + Vite 7 + Tailwind CSS v4 + API local**) pensado para demonstrar boas práticas de desenvolvimento front-end:
 tipagem estrita, arquitetura por camadas, testes automatizados, CI e acessibilidade.
 
 ## ✨ Funcionalidades
@@ -25,7 +25,7 @@ tipagem estrita, arquitetura por camadas, testes automatizados, CI e acessibilid
 | Build | Vite 7 |
 | Linguagem | TypeScript 5 (strict) |
 | Estilo | Tailwind CSS v4 |
-| Backend/BaaS | Supabase (Auth + Postgres + Storage) |
+| Backend/BaaS | json-server local ou ASP.NET Core 8 |
 | Rotas | React Router v7 |
 | Ícones | react-icons |
 | Testes | Vitest + Testing Library + jsdom |
@@ -43,6 +43,7 @@ git clone https://github.com/mvdevelop/vite-supabase-history.git
 cd vite-supabase-history
 
 # 2. Instale as dependências
+cd Frontend
 npm install
 
 # 3. Rode a API mock em um terminal
@@ -80,7 +81,8 @@ O app funciona mesmo antes do schema ser aplicado — a grade exibe um estado de
 ## 📁 Estrutura
 
 ```
-src/
+Frontend/
+├── src/
 ├── main.tsx / App.tsx / index.css   # Entrada, router + gate de auth, Tailwind
 ├── components/                      # UI reutilizável (Header, Cards, Carousel…)
 ├── pages/                           # Login, Home, ContentDetail, Quiz, Contact, 404
