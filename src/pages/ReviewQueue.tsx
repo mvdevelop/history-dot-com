@@ -79,7 +79,7 @@ export function ReviewQueue() {
 }
 
 function renderWordDiff(current: string, proposed: string): ReactNode {
-  const oldWords = current.split(/(\\s+)/)
+  const oldWords = current.split(/(\s+)/)
   const newWords = proposed.split(/(\\s+)/)
   const oldSet = new Set(oldWords.filter((word) => word.trim()))
   return newWords.map((word, index) => word.trim() && !oldSet.has(word) ? <mark key={`${word}-${index}`} className="rounded bg-emerald-400/20 px-0.5 text-emerald-200">{word}</mark> : <span key={`${word}-${index}`}>{word}</span>)
@@ -87,7 +87,7 @@ function renderWordDiff(current: string, proposed: string): ReactNode {
 
 function removedWords(current: string, proposed: string): string[] {
   const newSet = new Set(proposed.split(/(\\s+)/).filter((word) => word.trim()))
-  return current.split(/(\\s+)/).filter((word) => word.trim() && !newSet.has(word))
+  return current.split(/(\s+)/).filter((word) => word.trim() && !newSet.has(word))
 }
 
 function DecisionCard({ proposal }: { proposal: EditProposal }) {

@@ -14,12 +14,19 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run typecheck
-      - run: npm run test:run
-      - name: Build
+          cache-dependency-path: Frontend/package-lock.json
+      - name: Install frontend dependencies
+        working-directory: Frontend
+        run: npm ci
+      - name: Lint frontend
+        working-directory: Frontend
+        run: npm run lint
+      - name: Typecheck frontend
+        working-directory: Frontend
+        run: npm run typecheck
+      - name: Test frontend
+        working-directory: Frontend
+        run: npm run test:run
+      - name: Build frontend
+        working-directory: Frontend
         run: npm run build
-        env:
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
