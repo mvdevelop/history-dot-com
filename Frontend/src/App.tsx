@@ -30,8 +30,8 @@ function AppShell() {
         </Route>
         <Route element={<ProtectedRoute required="manage" />}>
           <Route path="/dashboard" element={<EditorialDashboard />} />
-          <Route path="/moderation" element={<Moderation />} />
         </Route>
+        <Route path="/moderation" element={<Moderation />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
