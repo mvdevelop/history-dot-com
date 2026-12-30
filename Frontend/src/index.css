@@ -1,34 +1,53 @@
 @import "tailwindcss";
 
-/* Variante de dark mode por classe (opcional — o design é dark por padrão) */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Tokens de cor da marca */
 @theme {
-  --color-brand: #d6a84f;
-  --color-brand-dark: #b8872e;
-  --color-ink: #f4f1ea;
-  --color-muted: #a7a39a;
-  --color-surface: #171716;
-  --color-surface-raised: #211f1b;
-  --color-line: #37342d;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+  --font-sans: "Roboto Mono", ui-monospace, monospace;
+  --color-ink: #0b0a08;
+  --color-surface: #14120f;
+  --color-surface-raised: #1c1914;
+  --color-brand: #c9a24b;
+  --color-brand-dark: #a98235;
+  --color-gold-light: #e3c878;
+  --color-cream: #f5efe3;
+  --color-muted: #a89f8d;
+  --color-line: rgba(245, 239, 227, 0.1);
+  --tracking-eyebrow: 0.35em;
+  --tracking-wide-2: 0.15em;
 }
 
-/* Base */
 @layer base {
   html {
-    @apply bg-zinc-950 text-zinc-100 antialiased;
+    @apply bg-ink text-cream font-mono antialiased;
     color-scheme: dark;
   }
+
   body {
-    @apply min-h-screen;
-    background:
-      radial-gradient(circle at 20% -10%, rgba(214, 168, 79, 0.08), transparent 32rem),
-      #0d0d0c;
+    @apply min-h-screen bg-ink text-cream font-mono;
   }
+
   ::selection {
-    background: rgba(214, 168, 79, 0.3);
-    color: #fff;
+    background: rgba(201, 162, 75, 0.3);
+    color: #f5efe3;
+  }
+
+  :focus-visible {
+    outline: 2px solid #e3c878;
+    outline-offset: 3px;
+  }
+}
+
+.eyebrow {
+  @apply text-xs font-medium uppercase tracking-eyebrow text-brand;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
 
