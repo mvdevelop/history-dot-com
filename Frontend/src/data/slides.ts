@@ -4,21 +4,21 @@ import type { Slide } from '../types/content'
 export const slides: Slide[] = [
   {
     id: 1,
-    image: '/img-content/egito.webp',
+    image: '/img-content/banners/egito.webp',
     title: 'Civilizações que permanecem',
     caption: 'Monumentos, ideias e sociedades que continuam a explicar o mundo em que vivemos.',
     alt: 'Templo de Abu Simbel no Egito',
   },
   {
     id: 2,
-    image: '/img-content/grecia.webp',
+    image: '/img-content/banners/grecia.webp',
     title: 'Ideias que atravessam séculos',
     caption: 'Explore os acontecimentos, pessoas e movimentos que transformaram a experiência humana.',
     alt: 'Acrópole de Atenas ao entardecer',
   },
   {
     id: 3,
-    image: '/img-content/coliseu.webp',
+    image: '/img-content/banners/coliseu.webp',
     title: 'Uma história feita de perspectivas',
     caption: 'Leia, compare fontes e contribua para um acervo histórico mais aberto e verificável.',
     alt: 'Pintura histórica da Batalha de Gettysburg',

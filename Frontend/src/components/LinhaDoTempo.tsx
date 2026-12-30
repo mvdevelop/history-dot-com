@@ -1,0 +1,3 @@
+import type { EventoLinhaDoTempo } from '../types/conteudo'
+interface LinhaDoTempoProps { eventos: EventoLinhaDoTempo[] }
+export function LinhaDoTempo({ eventos }: LinhaDoTempoProps) { if (!eventos.length) return null; return <section aria-labelledby="linha-do-tempo-titulo" className="mt-12"><h2 id="linha-do-tempo-titulo" className="text-2xl font-bold text-cream">Linha do tempo</h2><ol className="mt-5 space-y-5 border-l border-brand/50 pl-5">{eventos.map((evento) => <li key={`${evento.data}-${evento.evento}`}><strong className="text-brand">{evento.data}</strong><p className="mt-1 text-sm leading-relaxed text-muted">{evento.evento}</p></li>)}</ol></section> }
