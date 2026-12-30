@@ -4,14 +4,14 @@ import type { Slide } from '../types/content'
 export const slides: Slide[] = [
   {
     id: 1,
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Abu_Simbel%2C_Ramesses_II_temple%2C_Egypt.jpg/1600px-Abu_Simbel%2C_Ramesses_II_temple%2C_Egypt.jpg',
+    image: '/img-content/egito.webp',
     title: 'Civilizações que permanecem',
     caption: 'Monumentos, ideias e sociedades que continuam a explicar o mundo em que vivemos.',
     alt: 'Templo de Abu Simbel no Egito',
   },
   {
     id: 2,
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Acropolis_of_Athens_2016.jpg/1600px-Acropolis_of_Athens_2016.jpg',
+    image: '/img-content/grecia.webp',
     title: 'Ideias que atravessam séculos',
     caption: 'Explore os acontecimentos, pessoas e movimentos que transformaram a experiência humana.',
     alt: 'Acrópole de Atenas ao entardecer',
