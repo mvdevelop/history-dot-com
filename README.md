@@ -58,13 +58,11 @@ npm run dev
 npm run dev:all
 ```
 
-### Setup do banco (uma vez)
+### Configuração opcional do backend
 
-1. No dashboard do Supabase, abra **SQL Editor**.
-2. Cole e execute o conteúdo de [`supabase/schema.sql`](supabase/schema.sql).
-3. Crie um bucket público `history-images` e suba as imagens usadas nos slides (`slides-images/*`).
+O modo padrão usa o json-server local com `Frontend/mock/db.json`. Para usar o backend ASP.NET Core, defina `VITE_DATA_SOURCE=backend` e `VITE_API_URL` no ambiente do frontend, e execute o projeto em `Backend/` com o SDK .NET 8.
 
-O app funciona mesmo antes do schema ser aplicado — a grade exibe um estado de erro amigável.
+As imagens da landing page ficam em `Frontend/public/img-content/` e são servidas como arquivos estáticos locais.
 
 ## 📜 Scripts
 
@@ -122,7 +120,7 @@ Categorias cobertas:
 
 ## 🚀 CI/CD
 
-`.github/workflows/ci.yml` roda em todo push/PR: **lint → typecheck → testes → build** (Node 22), com as credenciais injetadas via secrets do GitHub.
+`.github/workflows/ci.yml` roda em todo push/PR: **lint → typecheck → testes → build** (Node 22) dentro de `Frontend/`.
 
 ## 👨‍💻 Autor
 
@@ -130,4 +128,4 @@ Desenvolvido por **mvdevelop** — [GitHub](https://github.com/mvdevelop) · [Li
 
 ## 📄 Licença
 
-MIT — veja o arquivo `LICENSE`.
+Projeto em desenvolvimento; a licença será definida antes da primeira versão pública.
